@@ -34,5 +34,5 @@
 * **Flujo Alternativo:** Si el pago es rechazado, se notifica al usuario y el pedido permanece en estado "Cancelado" o "Pendiente de pago".
 
 
-# CU-04: Seguimiento y Envío????
+## CU-04: Seguimiento y Envío????
 **Actor:**
