@@ -13,6 +13,6 @@ RF-07 | Seguimiento de Envío | El sistema debe permitir actualizar el estado de
 # Requisitos no funcionales
 * **Rendimiento:** La plataforma debe cargar la galería de imágenes de productos en menos de 2 segundos para evitar el abandono del usuario.
 * **Seguridad:** Todas las contraseñas de los usuarios deben estar encriptadas y las transacciones deben cumplir con estándares SSL.
-* **Escalabilidad:** La arquitectura del sistema debe ser capaz de adaptarse a posibles aumentos de carga sin pérdidas ni errores.
+* **Escalabilidad:** La arquitectura del sistema debe ser capaz de adaptarse a posibles aumentos de carga evitando pérdidas o errores.
 * **Responsividad:** La interfaz debe ser completamente funcional en dispositivos móviles, dado que gran parte del tráfico de moda proviene de estos dispositivos.
 
