@@ -34,5 +34,40 @@
 * **Flujo Alternativo:** Si el pago es rechazado, se notifica al usuario y el pedido permanece en estado "Cancelado" o "Pendiente de pago".
 
 
-## CU-04: Seguimiento y Envío????
-**Actor:**
+## CU-04: Pago de Producto
+**Actor:** Comprador / Pasarela de Pago
+* **Descripción:** Permite al usuario realizar el desembolso económico para completar su pedido.
+* **Precondiciones:** El usuario tiene una `Order` con estado "Pendiente" y ha introducido sus datos de envío.
+* **Flujo Principal:** > 1. El sistema muestra el resumen total a pagar y solicita los datos de la tarjeta o método de pago.
+> 1.  El comprador introduce los datos y pulsa "Confirmar Pago".
+> 2.  El sistema conecta con el proveedor de pagos (Stripe/PayPal) mediante `processPayment()`.
+> 3.  El sistema recibe la confirmación de la transacción.
+> 4.  El sistema genera un recibo digital y actualiza la orden a estado "Pagado".
+-   **Postcondición:** El pedido queda registrado para su preparación y envío.
+
+## CU-05: Inicio de Sesión (Login)
+**Actor:** Usuario
+* **Descripción:** Permite a un usuario registrado acceder a su perfil y funciones privadas.
+* **Precondiciones:** El usuario debe tener una cuenta creada previamente.
+* **Flujo Principal:** > 1. El usuario pulsa en 'Iniciar Sesión'.
+> 1.  El sistema solicita el correo electrónico y la contraseña.
+> 2.  El usuario introduce sus credenciales y envía el formulario.
+> 3.  El sistema valida los datos contra la base de datos.
+> 4.  El sistema inicia la sesión y redirige al usuario a la página de inicio o a su perfil.
+
+-   **Flujo Alternativo:** Si las credenciales son incorrectas, el sistema muestra un mensaje de error y permite reintentar o recuperar contraseña.
+-   **Postcondición:** El usuario tiene acceso a su carrito personal y gestión de pedidos.
+
+
+## CU-06: Recuperación de Contraseña
+**Actor:** Usuario
+* **Descripción:** Permite al usuario volver a acceder a su cuenta en caso de haber olvidado su clave.
+* **Precondiciones:** El usuario debe conocer el correo electrónico vinculado a su cuenta.
+* **Flujo Principal:** > 1. El usuario pulsa en '¿Olvidaste tu contraseña?'.
+> 1.  El sistema solicita el correo electrónico.
+> 2.  El sistema genera un token temporal de seguridad y envía un enlace por email.
+> 3.  El usuario pulsa el enlace del email y es redirigido a una página de cambio de clave.
+> 4.  El usuario introduce la nueva contraseña y confirma.
+> 5.  El sistema actualiza la contraseña en la base de datos e invalida el token.
+
+-   **Postcondición:** El usuario ya puede hacer Login con su nueva contraseña.
