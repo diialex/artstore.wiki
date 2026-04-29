@@ -14,3 +14,11 @@ A parte de insertar condicionales en la vista para que no aparezcan botones que 
 Hemos implementado lo que está explicando en las prácticas a cerca de Fortify.
 ## Gestor de mails:
 Hemos implementado lo que se ha visto en clase a cerca de MailTramp.
+## Integración y personalización de Bootstrap 5 mediante SASS:
+En lugar de utilizar el archivo CSS genérico de Bootstrap mediante CDN o aplicar estilos en línea, hemos optado por instalar el código fuente vía NPM. Mediante el uso de Vite y un preprocesador (app.scss), hemos compilado SASS puro para sobrescribir las variables core ($primary, $secondary, etc.), logrando una paleta de colores profesional y adaptada a la identidad de la marca.
+## Arquitectura de Componentes (Blade):
+Para evitar la repetición de código y la estructura monolítica típica de las plantillas descargadas de internet, hemos troceado la interfaz utilizando el sistema de componentes de Laravel (<x-layout>), aislando elementos globales como el navbar y el footer para hacer el proyecto más escalable.
+## Autenticación "Offcanvas" (UX Avanzada):
+Hemos diseñado una experiencia de usuario personalizada inyectando el sistema de inicio de sesión y registro de Laravel (Fortify) dentro de un menú lateral dinámico (Offcanvas). Gracias a las directivas de Blade (@guest y @auth), el menú detecta y adapta su contenido según el estado de la sesión, una integración a medida que no proporciona ninguna plantilla base.
+## Efectos UI Customizados:
+Para la vista principal (/), se ha desarrollado un sistema de cuadrícula (grid) donde las categorías no son simples imágenes estáticas, sino contenedores interactivos que reproducen vídeos en bucle (muted loop playsinline) y responden al cursor con efectos de oscurecimiento (opacity-25), aportando un mayor dinamismo a la interfaz.
