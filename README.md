@@ -1,4 +1,4 @@
-Para que el proyecto funcione debes crear el .env y poner las siguientes credenciales:
+Para que el proyecto funcione debes crear el .env copiar el contenido del .env de ejemplo y poner las siguientes credenciales:
 
 para MAILTRAP:
 
