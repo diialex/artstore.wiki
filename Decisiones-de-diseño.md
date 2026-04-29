@@ -9,4 +9,8 @@ Para los pedidos(tabla order) se han decidido tratarlos como carritos, que sean 
 ## Pasarela de pago:
 Para implementar los pagos hemos usado [stripe](https://stripe.com/es) y sus vistas para que este procese las sesiones de pago y una vez estas estén pagadas actualizar el objeto de payment (Al cual se le han asignado los datos que nos interesa de la sesión de stripe) a pagado.
 ## Validadores de roles:
-A parte de insertar condicionales en la vista para que no aparezcan botones que no pertenezcan a los roles del usuario que haya iniciado sesión, para ello se ha hecho uso de las
+A parte de insertar condicionales en la vista para que no aparezcan botones que no pertenezcan a los roles del usuario que haya iniciado sesión, para ello se ha hecho uso de las Policies donde definiremos si tienen permiso para cada operación CRUD, después, se usa la función can en la Route donde le pasamos la Policie del modelo al que pertenece y la acción a realizar.
+## Loggin y autentificación:
+Hemos implementado lo que está explicando en las prácticas a cerca de Fortify.
+## Gestor de mails:
+Hemos implementado lo que se ha visto en clase a cerca de MailTramp.
