@@ -63,11 +63,12 @@
 **Actor:** Usuario
 * **Descripción:** Permite al usuario volver a acceder a su cuenta en caso de haber olvidado su clave.
 * **Precondiciones:** El usuario debe conocer el correo electrónico vinculado a su cuenta.
-* **Flujo Principal:** > 1. El usuario pulsa en '¿Olvidaste tu contraseña?'.
-> 1.  El sistema solicita el correo electrónico.
-> 2.  El sistema genera un token temporal de seguridad y envía un enlace por email.
-> 3.  El usuario pulsa el enlace del email y es redirigido a una página de cambio de clave.
-> 4.  El usuario introduce la nueva contraseña y confirma.
-> 5.  El sistema actualiza la contraseña en la base de datos e invalida el token.
+* **Flujo Principal:** 
+> 1. El usuario pulsa en '¿Olvidaste tu contraseña?'.
+> 2.  El sistema solicita el correo electrónico.
+> 3.  El sistema genera un token temporal de seguridad y envía un enlace por email.
+> 4.  El usuario pulsa el enlace del email y es redirigido a una página de cambio de clave.
+> 5.  El usuario introduce la nueva contraseña y confirma.
+> 6.  El sistema actualiza la contraseña en la base de datos e invalida el token.
 
 -   **Postcondición:** El usuario ya puede hacer Login con su nueva contraseña.
