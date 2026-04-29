@@ -12,4 +12,5 @@ MAIL_FROM_ADDRESS="hello@example.com"
 MAIL_FROM_NAME="${APP_NAME}"
 
 para Stripe:
-
+STRIPE_KEY=
+STRIPE_SECRET=
