@@ -42,7 +42,7 @@
 
 ## CU-04: Pago de Producto
 
-**Actor:** Comprador / Pasarela de Pago
+**Actor:** Comprador / Pasarela de Pago.
 **Descripción:** Permite al usuario realizar el desembolso económico para completar su pedido.
 **Precondiciones:** El usuario tiene una Order con estado "Pendiente" y ha introducido sus datos de envío.
 **Flujo Principal:** 
