@@ -72,3 +72,54 @@
 > 6.  El sistema actualiza la contraseña en la base de datos e invalida el token.
 
 -   **Postcondición:** El usuario ya puede hacer Login con su nueva contraseña.
+**CU-07: Gestión de Direcciones de Envío**
+
+- **Actor:** Comprador / Administrador
+- **Descripción:** Permite al usuario crear, leer, actualizar y eliminar (CRUD) sus direcciones de envío. El administrador puede gestionar las direcciones de cualquier usuario.
+- **Precondiciones:** El usuario debe estar autenticado.
+- **Flujo Principal:** 1. El usuario accede a la sección de "Mis Direcciones".
+2. El sistema muestra (listAddresses) las direcciones vinculadas a su ID.
+3. El usuario selecciona "Crear Dirección" y rellena el formulario.
+4. El sistema guarda los datos a través del `AddressController` y `AddressService`.
+5. El sistema redirige al usuario con un mensaje de éxito.
+- **Flujo Alternativo:** Si un Administrador edita una dirección, el sistema verifica sus roles (`$authUser->roles->contains('name', 'admin')`) y le permite guardar cambios a nombre de otro ID.
+- **Postcondición:** La dirección queda disponible para ser seleccionada durante el proceso de Checkout.
+
+**CU-08: Gestión del Catálogo y Atributos (Categorías y Tallas)**
+
+- **Actor:** Administrador
+- **Descripción:** Permite estructurar la tienda creando categorías y tallas para asignarlas a los productos.
+- **Precondiciones:** El usuario debe tener rol de Administrador.
+- **Flujo Principal:**
+
+1. El administrador accede al panel de control (`ControlPanelController`).
+2. Navega a la sección de Categorías o Tallas.
+3. Añade una nueva categoría (ej. "Camisetas") en el `CategoryController`.
+4. El sistema actualiza la base de datos y borra la caché de Redis (`RedisService::flushProductsByCategory()`) para que los clientes vean los cambios inmediatamente.
+- **Postcondición:** La nueva categoría/talla está disponible para asociarse a productos nuevos o existentes.
+
+**CU-09: Navegación, Filtrado y Caché del Catálogo**
+
+- **Actor:** Visitante / Comprador
+- **Descripción:** Permite al usuario visualizar productos en el home, filtrarlos por categoría y ordenarlos por precio o novedad, cargando la información a alta velocidad.
+- **Precondiciones:** Ninguna.
+- **Flujo Principal:**
+
+1. El usuario entra a la página principal (`HomeController`).
+2. Selecciona un filtro (ej. "Vestidos") y un orden ("Precio: Menor a Mayor").
+3. El sistema busca en Redis si esa consulta ya existe. Si existe, la devuelve instantáneamente. Si no, consulta la base de datos, la guarda en Redis y se la muestra al usuario.
+- **Postcondición:** El usuario visualiza la lista de productos deseada con un tiempo de carga mínimo.
+
+**CU-10: Gestión de Roles y Permisos**
+
+- **Actor:** Administrador
+- **Descripción:** Asignación de niveles de acceso a los usuarios registrados.
+- **Precondiciones:** Ser Administrador del sistema.
+- **Flujo Principal:**
+
+1. El admin accede a la gestión de usuarios (`UsersController` / `RolesController`).
+2. Selecciona un usuario estándar y le otorga el rol de "Administrador".
+3. El sistema guarda la relación en la base de datos.
+- **Postcondición:** El usuario modificado ahora tiene acceso a rutas protegidas por el middleware de administración.
+
+###
