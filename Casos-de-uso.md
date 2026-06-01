@@ -137,3 +137,78 @@
 3. El sistema guarda la relación en la base de datos.
 
 **Postcondición:** El usuario modificado ahora tiene acceso a rutas protegidas por el panel de administración.
+
+## CU-11: Gestión de Productos (CRUD de Inventario)
+
+**Actor:** Administrador
+**Descripción:** Permite al administrador añadir nuevos artículos de ropa, subir sus imágenes, actualizar sus precios/stock y eliminarlos del catálogo.
+**Precondiciones:** El usuario debe estar autenticado y tener el rol de Administrador.
+**Flujo Principal:**
+
+1. El administrador accede a la sección de productos en el panel de control.
+2. Selecciona "Añadir Producto" y rellena el formulario (nombre, precio, categoría, imagen, stock).
+3. El sistema valida los datos (a través de `CreateProductRequest`).
+4. El sistema guarda la imagen en el servidor, registra el producto en la base de datos y borra la caché de Redis (`RedisService::flushProducts()`).
+5. El sistema redirige al listado de productos con un mensaje de éxito.
+
+**Postcondición:** El nuevo producto es visible en la tienda para todos los clientes.
+
+## CU-12: Gestión y Actualización de Pedidos
+
+**Actor:** Administrador
+**Descripción:** Permite al personal de la tienda visualizar todos los pedidos realizados por los clientes y actualizar su estado de envío (Ej: "En preparación", "Enviado", "Entregado").
+**Precondiciones:** El usuario debe tener rol de Administrador.
+**Flujo Principal:**
+
+1. El administrador accede al panel de pedidos (`OrderController`).
+2. El sistema muestra una lista con todos los pedidos, filtrables por estado o fecha.
+3. El administrador selecciona un pedido específico para ver sus detalles (productos, dirección del cliente).
+4. El administrador cambia el estado del pedido a "Enviado".
+5. El sistema actualiza el estado en la base de datos.
+
+**Postcondición:** El cliente puede ver el nuevo estado de su pedido en su perfil.
+
+## CU-13: Generación y Envío de Factura Automatizada
+
+**Actor:** Sistema / Comprador
+**Descripción:** Generación del recibo de compra a partir de la vista SQL y envío automático por correo electrónico al cliente tras un pago exitoso.
+**Precondiciones:** El cliente debe haber completado el pago de un pedido (CU-03 / CU-04).
+**Flujo Principal:**
+
+1. La pasarela de pago confirma que la transacción ha sido exitosa.
+2. El sistema consulta la vista SQL (`order_invoice_lines`) para recopilar todos los datos cruzados del pedido, cliente y productos.
+3. El sistema inyecta estos datos en la clase `OrderConfirmed` (Mailable).
+4. El sistema renderiza la vista HTML de la factura y la encola (`Queue`) para su envío en segundo plano.
+5. El servidor de correo envía el email al comprador.
+
+**Postcondición:** El comprador recibe un correo electrónico con el desglose exacto de su compra.
+
+## CU-14: Uso del Carrito como Invitado (Guest Cart)
+
+**Actor:** Visitante (Usuario no registrado)
+**Descripción:** Permite a un usuario que no ha iniciado sesión añadir productos al carrito temporalmente utilizando sesiones o cookies.
+**Precondiciones:** El visitante está navegando por el catálogo.
+**Flujo Principal:**
+
+1. El visitante selecciona "Añadir al carrito" en una prenda.
+2. El sistema identifica que no hay sesión iniciada e invoca al `GuestCartService`.
+3. El artículo se guarda en el almacenamiento temporal (sesión/cookie) del navegador del visitante.
+4. El visitante decide finalizar la compra.
+5. El sistema le pide que inicie sesión o se registre (CU-01 / CU-05).
+6. Tras autenticarse, el sistema fusiona el carrito de invitado con el carrito real de su cuenta en la base de datos.
+
+**Postcondición:** Los artículos seleccionados como invitado no se pierden y pasan a formar parte del pedido oficial.
+
+## CU-15: Visualización del Historial de Compras
+
+**Actor:** Comprador
+**Descripción:** Permite a un cliente consultar todos los pedidos que ha realizado en el pasado, ver sus facturas y comprobar el estado actual de los envíos en curso.
+**Precondiciones:** El usuario debe estar autenticado.
+**Flujo Principal:**
+
+1. El cliente accede a la sección "Mis Pedidos" desde su perfil.
+2. El sistema consulta la base de datos buscando las órdenes vinculadas al ID del usuario.
+3. El sistema muestra un listado ordenado cronológicamente con el número de pedido, fecha, estado y total.
+4. El cliente hace clic en un pedido específico para ver el detalle de las prendas compradas y descargar su factura.
+
+**Postcondición:** El cliente se mantiene informado sobre el estado de sus compras de forma autónoma.
