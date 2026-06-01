@@ -45,7 +45,8 @@
 **Actor:** Comprador / Pasarela de Pago
 **Descripción:** Permite al usuario realizar el desembolso económico para completar su pedido.
 **Precondiciones:** El usuario tiene una Order con estado "Pendiente" y ha introducido sus datos de envío.
-**Flujo Principal:** 1. El sistema muestra el resumen total a pagar y solicita los datos de la tarjeta o método de pago.
+**Flujo Principal:** 
+1. El sistema muestra el resumen total a pagar y solicita los datos de la tarjeta o método de pago.
 2. El comprador introduce los datos y pulsa "Confirmar Pago".
 3. El sistema conecta con el proveedor de pagos (Stripe/PayPal) mediante `processPayment()`.
 4. El sistema recibe la confirmación de la transacción.
